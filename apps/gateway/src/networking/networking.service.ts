@@ -12,6 +12,10 @@ export class NetworkingService {
     return this.authClient.send(AUTH_PATTERN.REGISTER, dto);
   }
 
+  loginUser(email: string, password: string) {
+    return this.authClient.send(AUTH_PATTERN.LOGIN, { email, password });
+  }
+
   findAllUsers() {
     return this.authClient.send(AUTH_PATTERN.FIND_ALL, {});
   }

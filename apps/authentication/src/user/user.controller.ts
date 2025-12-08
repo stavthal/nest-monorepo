@@ -12,6 +12,11 @@ export class UserController {
     return this.service.register(dto);
   }
 
+  @MessagePattern(AUTH_PATTERN.LOGIN)
+  loginUser(data: { email: string; password: string }) {
+    return this.service.validateCredentials(data.email, data.password);
+  }
+
   @MessagePattern(AUTH_PATTERN.FIND_ALL)
   findAllUsers() {
     return this.service.findAll();

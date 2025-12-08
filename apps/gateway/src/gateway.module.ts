@@ -22,7 +22,6 @@ import { AppLogger } from '@app/common';
       limit: 30, // 30 requests
     }]),
     AuthModule,
-    AuthenticationModule,
     HealthModule,
   ],
   controllers: [GatewayController],

@@ -4,12 +4,13 @@ import appConfig from 'config/app.config';
 import microservicesConfig from 'config/microservices.config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserModule } from './user/user.module';
+import databaseConfig from 'config/database.config';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [appConfig, microservicesConfig],
+      load: [appConfig, microservicesConfig, databaseConfig],
     }),
     MongooseModule.forRootAsync({
       inject: [ConfigService],

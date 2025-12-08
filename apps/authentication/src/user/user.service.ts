@@ -11,11 +11,6 @@ export class UserService {
   async register(dto: RegisterUserDto) {
     const exists = await this.repo.findByEmail(dto.email);
 
-    // log the exists check
-    console.log(`Checking if email ${dto.email} is already registered: ${exists}`);
-    console.log(exists);
-
-
     if (exists) {
       throw new RpcException('Email already registered');
     }

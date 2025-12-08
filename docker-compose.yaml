@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  authentication:
+    build:
+      context: .
+      dockerfile: apps/authentication/Dockerfile
+    environment:
+      MONGO_URI: mongodb://mongo:27017/nest_auth
+      AUTH_MS_PORT: 4001
+    depends_on:
+      - mongo
+    ports:
+      - "4001:4001"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: apps/gateway/Dockerfile
+    environment:
+      HTTP_PORT: 3000
+      AUTH_MS_HOST: authentication
+      AUTH_MS_PORT: 4001
+    depends_on:
+      - authentication
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:

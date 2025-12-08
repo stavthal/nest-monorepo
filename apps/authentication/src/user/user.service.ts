@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 import { UserRepository } from './user.repository';
 import { RegisterUserDto } from '@app/common';
+import { UserMapper } from './user.mapper';
 
 @Injectable()
 export class UserService {
@@ -20,7 +21,9 @@ export class UserService {
     }
 
     // In a real world case, we'd hash the password
-    return this.repo.createUser(dto);
+    const createdUser = await this.repo.createUser(dto);
+
+    return UserMapper.toRto(createdUser);
   }
 
   async findAll() {

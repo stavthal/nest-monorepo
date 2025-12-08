@@ -3,9 +3,13 @@ import { GatewayModule } from './gateway.module';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule } from '@nestjs/swagger/dist/swagger-module';
 import { DocumentBuilder } from '@nestjs/swagger/dist/document-builder';
+import { AppLogger } from '@app/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(GatewayModule);
+  
+  const logger = app.get(AppLogger);
+  app.useLogger(logger);
 
   app.useGlobalPipes(
     new ValidationPipe({

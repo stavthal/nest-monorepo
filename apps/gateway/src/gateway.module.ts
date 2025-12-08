@@ -7,6 +7,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from 'apps/authentication/src/authentication.module';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { AuthModule } from './auth/auth.module';
+import { HealthModule } from 'apps/authentication/src/health/health.module';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { AppLogger } from '@app/common';
 
 @Module({
   imports: [
@@ -14,10 +17,15 @@ import { AuthModule } from './auth/auth.module';
       isGlobal: true,
       load: [appConfig, microservicesConfig],
     }),
+    ThrottlerModule.forRoot([{
+      ttl: 60000, // 1 minute
+      limit: 30, // 30 requests
+    }]),
     AuthModule,
-    AuthenticationModule
+    AuthenticationModule,
+    HealthModule,
   ],
   controllers: [GatewayController],
-  providers: [GatewayService],
+  providers: [GatewayService, AppLogger],
 })
 export class GatewayModule {}

@@ -1,13 +1,17 @@
 import { ConflictException, Controller, Get, Post, Body, InternalServerErrorException } from '@nestjs/common';
 import { NetworkingService } from '../networking/networking.service';
-import { RegisterUserDto } from '@app/common';
+import { RegisterUserDto, UserRto } from '@app/common';
+import { ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly networking: NetworkingService) {}
 
   @Post('register')
-  async register(@Body() dto: RegisterUserDto) {
+  @ApiCreatedResponse({ type: UserRto })
+  @ApiConflictResponse({ description: 'Email already registered' })
+  async register(@Body() dto: RegisterUserDto): Promise<UserRto> {
     try {
       return await this.networking.registerUser(dto).toPromise();
     } catch (error) {
@@ -19,6 +23,7 @@ export class AuthController {
   }
 
   @Get('users')
+  @ApiOkResponse({ type: UserRto, isArray: true })
   async findAll() {
     try {
       return await this.networking.findAllUsers().toPromise();

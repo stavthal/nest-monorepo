@@ -1,7 +1,5 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { AuthenticationController } from './authentication.controller';
-import { AuthenticationService } from './authentication.service';
 import appConfig from 'config/app.config';
 import microservicesConfig from 'config/microservices.config';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -21,7 +19,7 @@ import { UserModule } from './user/user.module';
     }),
     UserModule,
   ],
-  controllers: [AuthenticationController],
-  providers: [AuthenticationService],
+  controllers: [],
+  providers: [],
 })
 export class AuthenticationModule {}

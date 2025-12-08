@@ -3,12 +3,11 @@ import { NetworkingService } from '../networking/networking.service';
 import { RegisterUserDto, UserRto, LoginUserDto } from '@app/common';
 import { ApiBearerAuth, ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiTags, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import { JwtService } from '@nestjs/jwt';
 
 @ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly networking: NetworkingService, private readonly jwtService: JwtService) {}
+  constructor(private readonly networking: NetworkingService) {}
 
   @Post('register')
   @ApiCreatedResponse({ type: UserRto })
@@ -29,14 +28,7 @@ export class AuthController {
   @ApiUnauthorizedResponse({ description: 'Invalid credentials' })
   async login(@Body() dto: LoginUserDto) {
     try {
-      const user = await this.networking.loginUser(dto.email, dto.password).toPromise();
-
-      const token = await this.jwtService.signAsync({
-        sub: user.id,
-        email: user.email,
-      });
-
-      return { accessToken: token, user };
+      return await this.networking.loginUserWithToken(dto.email, dto.password);
     } catch (error) {
       const msg = error?.response?.message ?? error?.message;
 

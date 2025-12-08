@@ -1,5 +1,4 @@
 import { UserRto } from '@app/common';
-import { User } from './user.schema';
 
 export class UserMapper {
   static toRto(user: any): UserRto {
@@ -8,6 +7,7 @@ export class UserMapper {
       email: user.email,
       name: user.name,
       createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
     };
   }
 }

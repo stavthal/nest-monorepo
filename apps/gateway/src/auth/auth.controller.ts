@@ -1,7 +1,8 @@
-import { ConflictException, Controller, Get, Post, Body, InternalServerErrorException } from '@nestjs/common';
+import { ConflictException, Controller, Get, Post, Body, InternalServerErrorException, UseGuards } from '@nestjs/common';
 import { NetworkingService } from '../networking/networking.service';
 import { RegisterUserDto, UserRto } from '@app/common';
-import { ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConflictResponse, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @ApiTags('Authentication')
 @Controller('auth')
@@ -23,6 +24,8 @@ export class AuthController {
   }
 
   @Get('users')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOkResponse({ type: UserRto, isArray: true })
   async findAll() {
     try {

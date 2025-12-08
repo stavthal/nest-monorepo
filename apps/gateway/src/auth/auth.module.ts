@@ -4,9 +4,13 @@ import { ConfigService } from '@nestjs/config';
 
 import { NetworkingService } from '../networking/networking.service';
 import { AuthController } from './auth.controller';
+import { JwtModule } from '@nestjs/jwt/dist/jwt.module';
+import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './jwt.strategy';
 
 @Module({
   imports: [
+    PassportModule.register({ defaultStrategy: 'jwt' }),
     ClientsModule.registerAsync([
       {
         name: 'AUTH_MS',
@@ -20,8 +24,17 @@ import { AuthController } from './auth.controller';
         }),
       },
     ]),
+    
+    JwtModule.registerAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        secret: config.get<string>('JWT_SECRET') ?? 'dev-secret',
+        signOptions: { expiresIn: '1h' },
+      }),
+    }),
   ],
   controllers: [AuthController],
-  providers: [NetworkingService],
+  providers: [NetworkingService, JwtStrategy],
+  exports: [PassportModule],
 })
 export class AuthModule {}

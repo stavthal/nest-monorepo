@@ -25,6 +25,7 @@ async function bootstrap() {
     .setTitle('Gateway API')
     .setDescription('Public API Gateway for the NestJS Challenge')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
   
 
